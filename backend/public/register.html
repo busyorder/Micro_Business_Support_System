@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | MBSS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb, #60a5fa);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .register-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            width: 520px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .register-card h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .register-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .register-grid input {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .register-full {
+            grid-column: span 2;
+        }
+
+        .strength-container {
+            grid-column: span 2;
+        }
+
+        .strength-bar {
+            height: 6px;
+            border-radius: 5px;
+            margin-top: 8px;
+            background: rgba(255,255,255,0.3);
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            transition: 0.3s ease;
+        }
+
+        .strength-text {
+            margin-top: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #1e3a8a;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+         .login-footer {
+            margin-top: 20px;
+            font-size: 14px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+        }
+
+        .login-footer a {
+            color: #fff;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+
+        @media(max-width: 480px){
+            .register-card {
+                width: 90%;
+            }
+
+            .register-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .register-full,
+            .strength-container {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-card">
+    <h2>Create Account</h2>
+
+    <div class="register-grid">
+        <input id="name" type="text" placeholder="Full Name" required>
+        <input id="email" type="email" placeholder="Enter Gmail address"pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$"title="Please enter a valid Gmail address (example@gmail.com)"required>
+        <input id="mobile" type="tel" placeholder="Mobile (10 digits)" maxlength="10"pattern="[0-9]{10}"required>
+        <input id="password" type="password" placeholder="Password" required>
+        <input id="confirmPassword" type="password" placeholder="Confirm Password" class="register-full" required>
+
+        <div class="strength-container">
+            <div class="strength-bar">
+                <div id="strengthFill" class="strength-fill"></div>
+            </div>
+            <div id="strengthText" class="strength-text"></div>
+        </div>
+    </div>
+
+    <button type="button" onclick="register()">Create Account</button>
+
+    <div class="login-footer">
+            Do you have already an account?
+            <a href="login.html">Login</a>
+        </div>
+</div>
+
+<script>
+const passwordInput = document.getElementById("password");
+const strengthFill = document.getElementById("strengthFill");
+const strengthText = document.getElementById("strengthText");
+
+passwordInput.addEventListener("input", function() {
+    const password = passwordInput.value;
+    let strength = 0;
+
+    if (password.length >= 8) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[a-z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+    if (password.length === 0) {
+        strengthFill.style.width = "0%";
+        strengthText.textContent = "";
+        return;
+    }
+
+    if (strength <= 2) {
+        strengthFill.style.width = "33%";
+        strengthFill.style.background = "#ef4444";
+        strengthText.textContent = "Weak Password";
+        strengthText.style.color = "#fecaca";
+    } 
+    else if (strength <= 4) {
+        strengthFill.style.width = "66%";
+        strengthFill.style.background = "#facc15";
+        strengthText.textContent = "Medium Password";
+        strengthText.style.color = "#fef08a";
+    } 
+    else {
+        strengthFill.style.width = "100%";
+        strengthFill.style.background = "#22c55e";
+        strengthText.textContent = "Strong Password";
+        strengthText.style.color = "#bbf7d0";
+    }
+});
+</script>
+<script src="app.js" defer></script>
+</body>
+</html>

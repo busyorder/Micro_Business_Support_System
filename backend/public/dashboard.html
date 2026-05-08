@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Micro Business Support System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+}
+.topbar {
+    background: #1e3a8a;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.logout-btn {
+    padding: 6px 14px;
+    border: none;
+    background: #ef4444;
+    color: white;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.nav {
+    background: white;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.nav button {
+    padding: 8px 14px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+
+.section {
+    padding: 30px;
+}
+
+
+.hidden {
+    display: none;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    max-width: 600px;
+}
+
+.panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.panel button {
+    margin-top: 15px;
+    padding: 10px;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.summary-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.business-card {
+    border: 1px solid #ddd;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+
+/* REMOVE DEFAULT LIMITS */
+.full-width-overview {
+    width: 100%;
+    padding: 60px 8%;
+    margin-top: -50px;
+    background: linear-gradient(135deg, #f8f9fa, #eef2f7);
+}
+
+/* FLEX LAYOUT */
+.overview-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;   
+    gap: 60px;
+    margin-top: -50px;
+    width: 100%;
+}
+
+/* TEXT SIDE */
+.overview-text {
+    flex: 1;
+}
+
+.overview-text h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.overview-text p {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.image-loop {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+
+.image-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLoop 25s linear infinite;
+}
+
+.image-track img {
+    width: 200px;
+    margin-right: 52px;
+    object-fit: contain;
+}
+
+/* TRUE SEAMLESS LOOP */
+@keyframes scrollLoop {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+.activity {
+    margin-top: 30px;
+}
+</style>
+<body>
+
+<!-- HEADER -->
+<header class="topbar">
+     <div>
+        <h2>
+            <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" width="32">
+            Micro Business Support System
+        </h2>
+        <span class="subtitle">Smart Digital Support for Micro Entrepreneurs</span>
+    </div>
+    <div>
+        <span id="userName" class="subtitle"></span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+    <button onclick="showSection('overview')">📊 Overview</button>
+    <button onclick="showSection('customers')">👥 Customers</button>
+    <button onclick="showSection('products')">📦 Products</button>
+    <button onclick="showSection('business')">🏢 Business</button>
+    <button onclick="showSection('sales')">💰 Sales</button>
+    <button onclick="showSection('expense')">📉 Expense</button>
+    <button onclick="showSection('marketing')">📢 Marketing</button>
+
+</nav>
+
+<!-- ================= OVERVIEW ================= -->
+<section id="overview" class="section full-width-overview">
+    
+    <section class="activity">
+
+    <div class="overview-content">
+
+        <div class="overview-text">
+            <h2>Welcome to Your Business Dashboard</h2>
+            <p>
+                Run your entire business from one centralized control panel.
+                Track customers, manage products, monitor income and expenses,
+                analyze marketing performance, and manage loans — all in one place.
+            </p>
+             <ul>
+                <li>✔ Customer & client management</li>
+                <li>✔ Income and expense tracking</li>
+                <li>✔ Marketing cost monitoring</li>
+                <li>✔ Loan and liability tracking</li>
+                <li>✔ Multi-business profile support</li>
+            </ul>
+        </div>
+        </div>
+
+       <div class="image-loop">
+    <div class="image-track">
+        <!-- Original -->
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/2920/2920251.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png">
+
+        <!-- Duplicate (IMPORTANT) -->
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/2920/2920251.png">
+        <img src="https://cdn-icons-png.flaticon.com/512/2830/2830284.png">
+    </div>
+</div>
+    </div>
+
+</section>
+
+    <!-- SUMMARY -->
+    <section class="summary">
+        <div class="summary-card">
+            <h4>Total Customers</h4>
+            <p id="totalCustomers">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h4>Total Products</h4>
+            <p id="totalProducts">0</p>
+        </div>
+
+        <div class="summary-card income">
+            <h4>Total Income</h4>
+            <p id="totalIncome">₹0</p>
+        </div>
+
+        <div class="summary-card expense">
+            <h4>Total Expense</h4>
+            <p id="totalExpense">₹0</p>
+        </div>
+
+        <div class="summary-card profit">
+            <h4>Net Profit</h4>
+            <p id="netProfit">₹0</p>
+        </div>
+    </section>
+</section>
+
+<!-- ================= CUSTOMERS ================= -->
+<section id="customers" class="section hidden">
+    <div class="panel">
+        <h3>Customer Management</h3>
+        <p class="desc">Store and manage customer details.</p>
+
+        <input id="cname" placeholder="Customer Name">
+        <input id="cphone" placeholder="Mobile Number">
+        <input id="cemail" placeholder="Email">
+        <button onclick="addCustomer()">Add Customer</button>
+
+        <hr>
+<h4>Customer List</h4>
+<table border="1" width="100%" id="customerTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="customerList"></tbody>
+</table>
+
+    </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section id="products" class="section hidden">
+    <div class="panel">
+    <h3>Product / Service Management</h3>
+    <p class="desc">Add products or services offered by the business.</p>
+
+    <input id="pname" placeholder="Product / Service Name">
+    <input id="price" type="number" placeholder="Price">
+    <input id="pimage" type="file" accept="image/*">
+
+    <button onclick="addProduct()">Add Product</button>
+
+    <hr>
+
+    <h4>Product List</h4>
+
+    <table border="1" width="100%" id="productTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Image</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="productList"></tbody>
+    </table>
+</div>
+
+</section>
+
+<!-- ================= BUSINESS ================= -->
+<section id="business" class="section hidden">
+    <div class="panel">
+        <h3>Business Profile</h3>
+
+        <input id="bname" placeholder="Business Name">
+        <input id="owner" placeholder="Owner Name">
+        <input id="btype" placeholder="Business Type">
+        <input id="bcontact" placeholder="Contact Number">
+
+        <select id="role">
+            <option value="my">My Business</option>
+            <option value="partner">Partner Business</option>
+            <option value="client">Client Business</option>
+        </select>
+
+        <button onclick="saveBusiness()">Save Business</button>
+
+        <hr>
+
+        <h4>Saved Business Profiles</h4>
+        <div id="businessResult"></div>
+    </div>
+</section>
+
+<!-- ================= SALES ================= -->
+<section id="sales" class="section hidden">
+    <div class="panel">
+        <h3>Sales Entry</h3>
+
+        <select id="salesProduct"></select>
+
+        <input id="salesQty" type="number" placeholder="Quantity" min="1">
+
+        <p>Total: ₹<span id="salesTotal">0</span></p>
+
+        <button onclick="addSales()">Add Sale</button>
+
+        <hr>
+
+        <h4>Sales Records</h4>
+        <ul id="salesList"></ul>
+    </div>
+</section>
+
+<!-- ================= EXPENSE ================= -->
+<section id="expense" class="section hidden">
+    <div class="panel">
+        <h3>Expense Entry</h3>
+        <input id="expenseCategory" placeholder="Category">
+        <input id="expenseAmount" placeholder="Amount">
+        <button onclick="addExpense()">Add Expense</button>
+        <hr>
+<h4>Expense Records</h4>
+<ul id="expenseList"></ul>
+    </div>
+</section>
+
+<!-- ================= MARKETING ================= -->
+<section id="marketing" class="section hidden">
+    <div class="panel">
+        <h3>Marketing Expense</h3>
+
+        <select id="marketingCategory">
+            <option value="">Select Category</option>
+            <option>Facebook Ads</option>
+            <option>Google Ads</option>
+            <option>Instagram Promotion</option>
+            <option>Offline Campaign</option>
+        </select>
+
+        <input id="marketingAmount"
+               type="number"
+               min="0"
+               step="0.01"
+               placeholder="Marketing Amount">
+
+        <button onclick="addMarketing()">Add Marketing Expense</button>
+
+        <hr>
+
+        <h4>Marketing Records</h4>
+        <ul id="marketingList"></ul>
+    </div>
+</section>
+
+<!-- ================= STATISTICS CHART ================= -->
+<section class="activity">
+    <h3>Business Statistics</h3>
+    <p class="desc">
+        This chart shows a comparison between total income and total expenses,
+        helping business owners understand overall financial performance.
+    </p>
+
+    <canvas id="financeChart" height="120"></canvas>
+</section>
+
+
+<script src="app.js"></script>
+
+<script>
+    const uname = localStorage.getItem("userName") || "User";
+    document.getElementById("userName").innerText = `Welcome, ${uname}`;
+
+    function showSection(id) {
+        document.querySelectorAll(".section").forEach(s => s.classList.add("hidden"));
+        document.getElementById(id).classList.remove("hidden");
+    }
+</script>
+
+</body>
+</html>
